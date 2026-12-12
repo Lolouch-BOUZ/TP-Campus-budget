@@ -48,8 +48,18 @@ export default function App() {
   
   const [ depenses , setDepenses ] = useState<Depense[]>(nativeDepenses);
 
-
-
+      //debut de la logic metier //
+  const total = depenses.reduce((num,depense)=> {
+      return  num+depense.montant },0);
+  const totalValide = depenses.reduce((num,depense)=> {
+      return depense.validee ? num+depense.montant : num;} /// cette condition applique a chaque objet dans array depenses ///
+    ,0); 
+  const totalEnattent = depenses.reduce((num,depense)=>{
+      return !depense.validee ? num+depense.montant : num;
+  },0);
+  const numDepenses = depenses.length;
+  const budgetRestant =  200-total ;
+    //la fin de la logic metier// 
   return (
     <View style={styles.container}>
       <Text>CampusBudget</Text>
